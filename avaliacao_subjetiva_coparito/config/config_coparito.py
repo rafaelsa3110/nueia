@@ -35,15 +35,18 @@ else:
     BASE_PATH = PROJECT_ROOT
 
 # Nomes fixos do dataset (facilita reuso em outros projetos NUEIA).
-INVENTARIO_FONTES_ARQUIVO: str = (
+AVALIACAO_SUBJETIVA_ARQUIVO: str = (
     "Avaliacao_Equipe_AV_Coparito_COPAR_(msg_sys_v.2.4)_(idx_v5).xlsm"
 )
-INVENTARIO_FONTES_PASTA: str = "avaliacao_subjetiva"
+AVALIACAO_SUBJETIVA_PASTA: str = "avaliacao_subjetiva"
+AVALIACAO_SUBJETIVA_ABA: str = "GPT-5.2 – config-v.5.2.a"
 CURATED_PARQUET_ARQUIVO: str = "fato_avaliacao_subjetiva_coparito.parquet"
 
 # Caminhos resolvidos em runtime.
-SOURCE_FILE_PATH: Path = BASE_PATH / INVENTARIO_FONTES_PASTA / INVENTARIO_FONTES_ARQUIVO
-CURATED_DIR_PATH: Path = BASE_PATH / INVENTARIO_FONTES_PASTA / "curated"
+SOURCE_FILE_PATH: Path = (
+    BASE_PATH / AVALIACAO_SUBJETIVA_PASTA / AVALIACAO_SUBJETIVA_ARQUIVO
+)
+CURATED_DIR_PATH: Path = BASE_PATH / AVALIACAO_SUBJETIVA_PASTA / "curated"
 CURATED_PARQUET_PATH: Path = CURATED_DIR_PATH / CURATED_PARQUET_ARQUIVO
 
 
@@ -69,7 +72,7 @@ def resolver_ambiente() -> dict[str, Any]:
 CONFIG: dict[str, Any] = {
     "project_name": "AV Coparito",
     "source_file": str(SOURCE_FILE_PATH),
-    "source_sheet": "GPT-5.2 – config-v.5.2.a",
+    "source_sheet": AVALIACAO_SUBJETIVA_ABA,
     "curated_parquet": str(CURATED_PARQUET_PATH),
     # Mantido para compatibilidade com código legado; agora aponta para o
     # mesmo caminho resolvido em modo local (fallback de desenvolvimento).
