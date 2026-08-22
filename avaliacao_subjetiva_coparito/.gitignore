@@ -1,0 +1,36 @@
+# Ambientes virtuais
+.venv/
+venv/
+env/
+ENV/
+
+# Cache Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Dados curados locais (não versionar dados)
+data/curated/*.parquet
+!data/curated/.gitkeep
+
+# Pacote de deploy para o Fabric (temporário)
+_fabric_upload/
+
+# Notebooks executados
+.ipynb_checkpoints/
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/settings.json
+
+# SO
+Thumbs.db
+.DS_Store
+
+# Logs / temporários
+*.log
+*.tmp
